@@ -11,6 +11,7 @@ import {
   consumePendingAiComposeToast,
   storePendingAiComposeToast,
 } from '../toasts/aiComposePendingToast';
+import reloadPage from './reloadPage';
 
 const jQuery = window.jQuery || window.$;
 const AI_COMPOSE_RECORD_CLASS_FIELD = 'AiComposeRecordClass';
@@ -223,7 +224,7 @@ export const registerEntwine = (jQueryInstance = null) => {
         const storedToast = storePendingAiComposeToast(toast);
 
         try {
-          window.location.reload();
+          reloadPage();
         } catch (error) {
           if (storedToast) {
             clearPendingAiComposeToast();
