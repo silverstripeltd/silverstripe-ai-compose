@@ -4,6 +4,7 @@ import { act } from '@testing-library/react';
 import { createRoot } from 'react-dom/client';
 import { loadComponent } from 'lib/Injector';
 import { registerEntwine } from '../../src/entwine/AiComposeEntwine';
+import reloadPage from '../../src/entwine/reloadPage';
 
 jest.mock('react-dom/client', () => ({
   createRoot: jest.fn(),
@@ -12,6 +13,8 @@ jest.mock('react-dom/client', () => ({
 jest.mock('lib/Injector', () => ({
   loadComponent: jest.fn(),
 }), { virtual: true });
+
+jest.mock('../../src/entwine/reloadPage', () => jest.fn());
 
 const normaliseSelector = (selector) => (
   selector.startsWith('> ')
@@ -151,12 +154,7 @@ beforeEach(() => {
   window.sessionStorage.clear();
   createRoot.mockReset();
   loadComponent.mockReset();
-  const originalLocation = window.location;
-  delete window.location;
-  window.location = {
-    ...originalLocation,
-    reload: jest.fn(),
-  };
+  reloadPage.mockReset();
 });
 
 test('toolbar entwine inserts a compose placeholder before ai-metadata and renders the action button', () => {
@@ -305,7 +303,7 @@ test('action entwine stores apply toasts for reload and replays them on the next
       message: 'Content applied to draft page',
     })
   );
-  expect(window.location.reload).toHaveBeenCalled();
+  expect(reloadPage).toHaveBeenCalled();
 
   actionDefinition.onmatch.call(actionInstance);
 
